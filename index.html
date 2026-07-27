@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sliding Puzzle</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Sliding Puzzle</h1>
+      <p class="subtitle">Arrange the tiles in order, 1 through 15.</p>
+    </header>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="label">Moves</span>
+        <span class="value" id="moves">0</span>
+      </div>
+      <div class="stat">
+        <span class="label">Time</span>
+        <span class="value" id="timer">00:00</span>
+      </div>
+      <div class="stat">
+        <span class="label">Size</span>
+        <select id="size-select">
+          <option value="3">3 x 3</option>
+          <option value="4" selected>4 x 4</option>
+          <option value="5">5 x 5</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="board-wrap">
+      <div id="board" class="board size-4"></div>
+      <div id="win-overlay" class="win-overlay hidden">
+        <div class="win-card">
+          <h2>Solved!</h2>
+          <p id="win-summary"></p>
+          <button id="play-again">Play Again</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="shuffle-btn">New Game</button>
+      <button id="hint-btn" title="Highlights a tile you can move toward home">Hint</button>
+    </div>
+
+    <footer>
+      <p>Use arrow keys or click/tap a tile next to the empty space to slide it.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
