@@ -1,0 +1,620 @@
+<title>Kayan Yapboz</title>
+<meta name="description" content="15'li kayan yapboz oyunu — karoları sırayla dizin." />
+<style>
+  :root {
+    --lacivert: #14213d;
+    --turkuaz: #1fa9a0;
+    --turkuaz-parlak: #2bc7bd;
+    --mercan: #e4572e;
+    --sedef: #f1f4f2;
+    --panel: #ffffff;
+    --ink: #16232b;
+    --muted: #5b6b6a;
+    --hairline: rgba(20, 33, 61, 0.14);
+    --tile-shadow: rgba(20, 33, 61, 0.28);
+    --baslik-renk: var(--lacivert);
+    --buton-bg: var(--lacivert);
+    --buton-metin: #ffffff;
+    --radius-card: 18px;
+    --radius-tile: 9px;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --lacivert: #0c1730;
+      --turkuaz: #2bc7bd;
+      --turkuaz-parlak: #45e0d5;
+      --mercan: #ff7a52;
+      --sedef: #0a1220;
+      --panel: #101d38;
+      --ink: #eef3f2;
+      --muted: #93a7ab;
+      --hairline: rgba(238, 243, 242, 0.12);
+      --tile-shadow: rgba(0, 0, 0, 0.55);
+      --baslik-renk: var(--turkuaz-parlak);
+      --buton-bg: var(--turkuaz);
+      --buton-metin: #06231f;
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --lacivert: #0c1730;
+    --turkuaz: #2bc7bd;
+    --turkuaz-parlak: #45e0d5;
+    --mercan: #ff7a52;
+    --sedef: #0a1220;
+    --panel: #101d38;
+    --ink: #eef3f2;
+    --muted: #93a7ab;
+    --hairline: rgba(238, 243, 242, 0.12);
+    --tile-shadow: rgba(0, 0, 0, 0.55);
+    --baslik-renk: var(--turkuaz-parlak);
+    --buton-bg: var(--turkuaz);
+    --buton-metin: #06231f;
+    color-scheme: dark;
+  }
+
+  :root[data-theme="light"] {
+    --lacivert: #14213d;
+    --turkuaz: #1fa9a0;
+    --turkuaz-parlak: #2bc7bd;
+    --mercan: #e4572e;
+    --sedef: #f1f4f2;
+    --panel: #ffffff;
+    --ink: #16232b;
+    --muted: #5b6b6a;
+    --hairline: rgba(20, 33, 61, 0.14);
+    --tile-shadow: rgba(20, 33, 61, 0.28);
+    --baslik-renk: var(--lacivert);
+    --buton-bg: var(--lacivert);
+    --buton-metin: #ffffff;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background:
+      repeating-linear-gradient(
+        45deg,
+        color-mix(in srgb, var(--turkuaz) 6%, transparent) 0px,
+        color-mix(in srgb, var(--turkuaz) 6%, transparent) 2px,
+        transparent 2px,
+        transparent 26px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        color-mix(in srgb, var(--lacivert) 5%, transparent) 0px,
+        color-mix(in srgb, var(--lacivert) 5%, transparent) 2px,
+        transparent 2px,
+        transparent 26px
+      ),
+      var(--sedef);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 18px;
+  }
+
+  .kart {
+    width: 100%;
+    max-width: 460px;
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-card);
+    padding: 28px 26px 22px;
+    box-shadow: 0 1px 2px var(--hairline), 0 18px 40px -24px rgba(20, 33, 61, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  header { text-align: center; }
+
+  .ust-baslik {
+    margin: 0;
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 2.15rem;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+    color: var(--baslik-renk);
+  }
+
+  .alt-baslik {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .istatistik-serit {
+    display: flex;
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .istatistik {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 10px 8px;
+  }
+
+  .istatistik + .istatistik { border-left: 1px solid var(--hairline); }
+
+  .istatistik .etiket {
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  .istatistik .deger {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  #boyut-secim {
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  #boyut-secim:focus-visible,
+  button:focus-visible,
+  .kare:focus-visible {
+    outline: 2px solid var(--turkuaz);
+    outline-offset: 2px;
+  }
+
+  .tahta-cerceve {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+  }
+
+  .tahta {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--lacivert);
+    border-radius: 14px;
+    padding: 7px;
+  }
+
+  .kare {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+    background: linear-gradient(150deg, var(--turkuaz-parlak), var(--turkuaz) 65%);
+    border-radius: var(--radius-tile);
+    cursor: pointer;
+    user-select: none;
+    border: none;
+    padding: 0;
+    box-shadow: 0 2px 0 var(--tile-shadow), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+    transition: top 0.14s ease, left 0.14s ease, filter 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .kare:hover { filter: brightness(1.08); }
+
+  .kare:active { box-shadow: 0 1px 0 var(--tile-shadow); top: calc(var(--t, 0px) + 1px) !important; }
+
+  .kare.dogru-yerde::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--mercan);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45);
+  }
+
+  .kare.oynanabilir {
+    box-shadow: 0 2px 0 var(--tile-shadow), 0 6px 14px -4px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.35) inset;
+  }
+
+  .kare.ipucu {
+    animation: ipucu-nabiz 0.85s ease-in-out 2;
+  }
+
+  @keyframes ipucu-nabiz {
+    0%, 100% { box-shadow: 0 2px 0 var(--tile-shadow), 0 6px 14px -4px rgba(0,0,0,0.35); }
+    50% { box-shadow: 0 2px 0 var(--tile-shadow), 0 0 0 4px var(--mercan), 0 6px 18px -2px rgba(228,87,46,0.55); }
+  }
+
+  .kazandi-katman {
+    position: absolute;
+    inset: 7px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--lacivert) 88%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    backdrop-filter: blur(2px);
+  }
+
+  .kazandi-katman.gizli { display: none; }
+
+  .kazandi-kart h2 {
+    margin: 0 0 8px;
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    font-style: italic;
+    font-size: 1.9rem;
+    color: var(--turkuaz-parlak);
+  }
+
+  .kazandi-kart p {
+    margin: 0 0 18px;
+    color: #cfe0de;
+    font-size: 0.95rem;
+  }
+
+  .kontroller { display: flex; gap: 10px; }
+
+  button.eylem {
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 11px;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.08s ease, filter 0.12s ease;
+    font-family: inherit;
+  }
+
+  button.eylem:active { transform: scale(0.97); }
+
+  #yeni-oyun {
+    background: var(--buton-bg);
+    color: var(--buton-metin);
+  }
+
+  #yeni-oyun:hover { filter: brightness(1.15); }
+
+  #ipucu-btn {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--hairline);
+  }
+
+  #ipucu-btn:hover { border-color: var(--mercan); color: var(--mercan); }
+
+  footer {
+    margin: 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kare, .kare.ipucu, .kazandi-katman { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<div class="kart">
+  <header>
+    <h1 class="ust-baslik">Kayan Yapboz</h1>
+    <p class="alt-baslik">Karoları 1'den 15'e kadar sırayla dizin.</p>
+  </header>
+
+  <div class="istatistik-serit">
+    <div class="istatistik">
+      <span class="etiket">Hamle</span>
+      <span class="deger" id="hamle">0</span>
+    </div>
+    <div class="istatistik">
+      <span class="etiket">Süre</span>
+      <span class="deger" id="sure">00:00</span>
+    </div>
+    <div class="istatistik">
+      <span class="etiket">Boyut</span>
+      <select id="boyut-secim" aria-label="Yapboz boyutu">
+        <option value="3">3 x 3</option>
+        <option value="4" selected>4 x 4</option>
+        <option value="5">5 x 5</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="tahta-cerceve">
+    <div class="tahta" id="tahta"></div>
+    <div class="kazandi-katman gizli" id="kazandi-katman">
+      <div class="kazandi-kart">
+        <h2>Çözüldü!</h2>
+        <p id="kazandi-ozet"></p>
+        <button class="eylem" id="tekrar-oyna" style="background: var(--turkuaz); color: #06231f;">Tekrar Oyna</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kontroller">
+    <button class="eylem" id="yeni-oyun">Yeni Oyun</button>
+    <button class="eylem" id="ipucu-btn" title="Boşluğa doğru taşıyabileceğiniz bir kareyi vurgular">İpucu</button>
+  </div>
+
+  <p style="margin:0; text-align:center; font-size:0.78rem; color: var(--muted);">
+    <button id="tema-degistir" style="background:none;border:1px solid var(--hairline);border-radius:20px;padding:4px 12px;font-size:0.72rem;cursor:pointer;color:var(--ink);">Açık / Koyu tema</button>
+  </p>
+
+  <footer>Kareyi kaydırmak için ok tuşlarını kullanın ya da boşluğa komşu bir kareye tıklayın / dokunun.</footer>
+</div>
+
+<script>
+(() => {
+  const tahtaEl = document.getElementById("tahta");
+  const hamleEl = document.getElementById("hamle");
+  const sureEl = document.getElementById("sure");
+  const boyutSecim = document.getElementById("boyut-secim");
+  const yeniOyunBtn = document.getElementById("yeni-oyun");
+  const ipucuBtn = document.getElementById("ipucu-btn");
+  const kazandiKatman = document.getElementById("kazandi-katman");
+  const kazandiOzet = document.getElementById("kazandi-ozet");
+  const tekrarOynaBtn = document.getElementById("tekrar-oyna");
+  const temaBtn = document.getElementById("tema-degistir");
+
+  let boyut = 4;
+  let kareler = [];
+  let bosIndeks = 0;
+  let hamleSayisi = 0;
+  let saniye = 0;
+  let zamanlayici = null;
+  let calisiyor = false;
+  let cozuldu = false;
+
+  function indeks(satir, sutun) { return satir * boyut + sutun; }
+  function satirSutun(i) { return [Math.floor(i / boyut), i % boyut]; }
+
+  function cozulmusDurum() {
+    const arr = [];
+    for (let i = 1; i < boyut * boyut; i++) arr.push(i);
+    arr.push(0);
+    return arr;
+  }
+
+  function cozulduMu() {
+    const hedef = cozulmusDurum();
+    return kareler.every((v, i) => v === hedef[i]);
+  }
+
+  function tersinmeSayisi(arr) {
+    const duz = arr.filter((v) => v !== 0);
+    let sayac = 0;
+    for (let i = 0; i < duz.length; i++) {
+      for (let j = i + 1; j < duz.length; j++) {
+        if (duz[i] > duz[j]) sayac++;
+      }
+    }
+    return sayac;
+  }
+
+  function cozulebilirMi(arr) {
+    const ters = tersinmeSayisi(arr);
+    if (boyut % 2 === 1) return ters % 2 === 0;
+    const bosIdx = arr.indexOf(0);
+    const bosSatirAlttan = boyut - Math.floor(bosIdx / boyut);
+    if (bosSatirAlttan % 2 === 0) return ters % 2 === 1;
+    return ters % 2 === 0;
+  }
+
+  function dizilerEsitMi(a, b) {
+    return a.length === b.length && a.every((v, i) => v === b[i]);
+  }
+
+  function karistir() {
+    let arr;
+    do {
+      arr = cozulmusDurum();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    } while (!cozulebilirMi(arr) || dizilerEsitMi(arr, cozulmusDurum()));
+
+    kareler = arr;
+    bosIndeks = kareler.indexOf(0);
+    hamleSayisi = 0;
+    saniye = 0;
+    cozuldu = false;
+    calisiyor = false;
+    istatistikGuncelle();
+    zamanlayiciDurdur();
+    kazandiKatman.classList.add("gizli");
+    ciz();
+  }
+
+  function komsular(i) {
+    const [s, su] = satirSutun(i);
+    const sonuc = [];
+    if (s > 0) sonuc.push(indeks(s - 1, su));
+    if (s < boyut - 1) sonuc.push(indeks(s + 1, su));
+    if (su > 0) sonuc.push(indeks(s, su - 1));
+    if (su < boyut - 1) sonuc.push(indeks(s, su + 1));
+    return sonuc;
+  }
+
+  function tasinabilirMi(i) { return komsular(i).includes(bosIndeks); }
+
+  function kareyiTasi(i, { sayilsinMi = true } = {}) {
+    if (cozuldu || !tasinabilirMi(i)) return false;
+    [kareler[i], kareler[bosIndeks]] = [kareler[bosIndeks], kareler[i]];
+    bosIndeks = i;
+    if (sayilsinMi) {
+      hamleSayisi++;
+      istatistikGuncelle();
+    }
+    if (!calisiyor) zamanlayiciBaslat();
+    ciz();
+    if (cozulduMu()) kazandi();
+    return true;
+  }
+
+  function kazandi() {
+    cozuldu = true;
+    zamanlayiciDurdur();
+    kazandiOzet.textContent = `${hamleSayisi} hamlede ve ${zamaniBicimlendir(saniye)} sürede çözüldü.`;
+    kazandiKatman.classList.remove("gizli");
+  }
+
+  function istatistikGuncelle() {
+    hamleEl.textContent = hamleSayisi;
+    sureEl.textContent = zamaniBicimlendir(saniye);
+  }
+
+  function zamaniBicimlendir(toplam) {
+    const dk = Math.floor(toplam / 60).toString().padStart(2, "0");
+    const sn = (toplam % 60).toString().padStart(2, "0");
+    return `${dk}:${sn}`;
+  }
+
+  function zamanlayiciBaslat() {
+    if (calisiyor) return;
+    calisiyor = true;
+    zamanlayici = setInterval(() => {
+      saniye++;
+      istatistikGuncelle();
+    }, 1000);
+  }
+
+  function zamanlayiciDurdur() {
+    calisiyor = false;
+    if (zamanlayici) {
+      clearInterval(zamanlayici);
+      zamanlayici = null;
+    }
+  }
+
+  function ciz() {
+    tahtaEl.innerHTML = "";
+    const bosluk = 6;
+    const hucreYuzde = 100 / boyut;
+    const hedef = cozulmusDurum();
+
+    kareler.forEach((deger, i) => {
+      if (deger === 0) return;
+      const [s, su] = satirSutun(i);
+      const kareEl = document.createElement("button");
+      kareEl.type = "button";
+      kareEl.className = "kare";
+      if (tasinabilirMi(i)) kareEl.classList.add("oynanabilir");
+      if (hedef[i] === deger) kareEl.classList.add("dogru-yerde");
+      kareEl.textContent = deger;
+      kareEl.setAttribute("aria-label", `Kare ${deger}`);
+      kareEl.style.width = `calc(${hucreYuzde}% - ${bosluk}px)`;
+      kareEl.style.height = `calc(${hucreYuzde}% - ${bosluk}px)`;
+      kareEl.style.left = `calc(${su * hucreYuzde}% + ${bosluk / 2}px)`;
+      kareEl.style.top = `calc(${s * hucreYuzde}% + ${bosluk / 2}px)`;
+      const yaziOlcek = boyut === 3 ? 2.1 : boyut === 4 ? 1.55 : 1.15;
+      kareEl.style.fontSize = `${yaziOlcek}rem`;
+      kareEl.addEventListener("click", () => kareyiTasi(i));
+      tahtaEl.appendChild(kareEl);
+    });
+  }
+
+  function tusIsle(e) {
+    if (cozuldu) return;
+    const [bs, bsu] = satirSutun(bosIndeks);
+    let hedef = null;
+    switch (e.key) {
+      case "ArrowUp":
+        if (bs < boyut - 1) hedef = indeks(bs + 1, bsu);
+        break;
+      case "ArrowDown":
+        if (bs > 0) hedef = indeks(bs - 1, bsu);
+        break;
+      case "ArrowLeft":
+        if (bsu < boyut - 1) hedef = indeks(bs, bsu + 1);
+        break;
+      case "ArrowRight":
+        if (bsu > 0) hedef = indeks(bs, bsu - 1);
+        break;
+      default:
+        return;
+    }
+    if (hedef !== null) {
+      e.preventDefault();
+      kareyiTasi(hedef);
+    }
+  }
+
+  function ipucuGoster() {
+    const hedef = cozulmusDurum();
+    let enIyiIndeks = -1;
+    let enIyiSkor = -Infinity;
+    komsular(bosIndeks).forEach((i) => {
+      const deger = kareler[i];
+      const [mevcutS, mevcutSu] = satirSutun(i);
+      const hedefIdx = hedef.indexOf(deger);
+      const [hedefS, hedefSu] = satirSutun(hedefIdx);
+      const [bosS, bosSu] = satirSutun(bosIndeks);
+      const oncekiMesafe = Math.abs(mevcutS - hedefS) + Math.abs(mevcutSu - hedefSu);
+      const sonrakiMesafe = Math.abs(bosS - hedefS) + Math.abs(bosSu - hedefSu);
+      const skor = oncekiMesafe - sonrakiMesafe;
+      if (skor > enIyiSkor) {
+        enIyiSkor = skor;
+        enIyiIndeks = i;
+      }
+    });
+    if (enIyiIndeks === -1) return;
+    const hedefDeger = kareler[enIyiIndeks];
+    tahtaEl.querySelectorAll(".kare").forEach((el) => {
+      if (Number(el.textContent) === hedefDeger) {
+        el.classList.add("ipucu");
+        setTimeout(() => el.classList.remove("ipucu"), 1700);
+      }
+    });
+  }
+
+  boyutSecim.addEventListener("change", () => {
+    boyut = Number(boyutSecim.value);
+    karistir();
+  });
+
+  yeniOyunBtn.addEventListener("click", karistir);
+  tekrarOynaBtn.addEventListener("click", karistir);
+  ipucuBtn.addEventListener("click", ipucuGoster);
+  document.addEventListener("keydown", tusIsle);
+
+  temaBtn.addEventListener("click", () => {
+    const kok = document.documentElement;
+    const mevcut = kok.getAttribute("data-theme");
+    const sistemKoyuMu = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const suankiEfektif = mevcut || (sistemKoyuMu ? "dark" : "light");
+    kok.setAttribute("data-theme", suankiEfektif === "dark" ? "light" : "dark");
+  });
+
+  karistir();
+})();
+</script>
