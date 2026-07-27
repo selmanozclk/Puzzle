@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sliding Puzzle</string>
+    <string name="title_activity_main">Sliding Puzzle</string>
+    <string name="package_name">com.selmanozclk.slidingpuzzle</string>
+    <string name="custom_url_scheme">com.selmanozclk.slidingpuzzle</string>
+</resources>
